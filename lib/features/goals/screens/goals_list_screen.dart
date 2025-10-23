@@ -1,13 +1,12 @@
 import 'package:flutter/material.dart';
 import '../models/goal_model.dart';
 import '../services/goal_service.dart';
-import '../widgets/goal_card.dart';
 import '../widgets/add_goal_dialog.dart';
-import '../widgets/progress_text.dart';
 import '../widgets/goals_stats_card.dart';
 import '../widgets/goals_search_bar.dart';
 import '../widgets/goals_list_view.dart';
 import 'goal_detail_screen.dart';
+import 'profile_screen.dart';
 
 class GoalsListScreen extends StatefulWidget {
   const GoalsListScreen({super.key});
@@ -103,6 +102,16 @@ class _GoalsListScreenState extends State<GoalsListScreen> {
       appBar: AppBar(
         title: const Text('Менеджер целей'),
         actions: [
+          IconButton(
+            icon: const Icon(Icons.person),
+            tooltip: 'Профиль',
+            onPressed: () {
+              Navigator.push(
+                context,
+                MaterialPageRoute(builder: (context) => const ProfileScreen()),
+              );
+            },
+          ),
           PopupMenuButton<String>(
             onSelected: _sortGoals,
             itemBuilder: (context) => const [
